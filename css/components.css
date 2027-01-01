@@ -194,3 +194,49 @@
   padding: 6px 12px; border-radius: 999px;
   background: rgba(255,255,255,0.04); border: 1px solid var(--border);
 }
+
+.horizon-edit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+.horizon-edit-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.horizon-edit-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.horizon-edit-row input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+.horizon-edit-row input[type="date"] {
+  width: 145px;
+  flex-shrink: 0;
+}
+.horizon-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 520px) {
+  .horizon-edit-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .horizon-edit-row input[type="date"] {
+    width: 100%;
+  }
+}

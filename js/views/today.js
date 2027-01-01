@@ -137,16 +137,19 @@ export function renderToday(mount, onHeaderRefresh) {
             </div>
           `).join("")}
         </div>
-        <form id="horizons-form" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+       <form id="horizons-form" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
           ${(s.countdowns || []).map((cd, i) => `
-            <div style="display:flex;flex-direction:column;gap:4px;">
-              <input type="text" data-cd-label="${i}" value="${escapeHtml(cd.label)}" placeholder="Horizon name" required />
-              <input type="date" data-cd-date="${i}" value="${escapeHtml(cd.date)}" required />
+            <div class="horizon-edit-card">
+              <div class="horizon-edit-label">Horizon ${i + 1}</div>
+              <div class="horizon-edit-row">
+                <input type="text" data-cd-label="${i}" value="${escapeHtml(cd.label)}" placeholder="Horizon name" required />
+                <input type="date" data-cd-date="${i}" value="${escapeHtml(cd.date)}" required />
+              </div>
             </div>
           `).join("")}
-          <div style="display:flex;gap:8px;margin-top:4px;">
-            <button class="btn-primary small" type="submit">Save</button>
+          <div class="horizon-edit-actions">
             <button id="btn-cancel-horizons" class="btn-ghost" type="button">Cancel</button>
+            <button class="btn-primary small" type="submit">Save</button>
           </div>
         </form>
       </div>
