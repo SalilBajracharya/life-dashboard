@@ -45,7 +45,14 @@ authForm.addEventListener("submit", async (e) => {
         options: { data: { display_name: name } }
       });
       if (error) throw error;
-      if (data.session) {
+
+      // Detect an already-registered email (e.g. signed up with Google earlier)
+      if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        const msg = "An account with this email already exists. Try signing in with Google or your password.";
+        showToast(msg, "info", 6000);
+        authError.textContent = msg;
+        authError.classList.remove("hidden");
+      } else if (data.session) {
         await onSignedIn(data.user);
       } else {
         showToast("Account created! Check your email to confirm before signing in.", "success", 6000);
