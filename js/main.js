@@ -4,6 +4,9 @@ import { todayKey, daysUntil } from "./utils.js";
 import { showToast, logError } from "./toast.js";
 import { renderToday } from "./views/today.js";
 import { renderWeek } from "./views/week.js";
+import { renderYear } from "./views/year.js";
+import { renderGoals } from "./views/goals.js";
+import { renderBalance } from "./views/balance.js";
 
 const authScreen = document.getElementById("auth-screen");
 const appScreen = document.getElementById("app-screen");
@@ -119,20 +122,11 @@ function renderHeader() {
 
 function renderActiveView() {
   renderHeader();
-  if (activeView === "today") {
-    renderToday(viewMount, renderHeader);
-  } else if (activeView === "week") {
-    renderWeek(viewMount);
-  } else {
-    viewMount.innerHTML = `
-      <div class="glass card placeholder-card">
-        <h2>${activeView.toUpperCase()} view coming in Batch 3</h2>
-        <p class="muted small" style="margin-top:8px;">
-          Today and Week are live and synced with Supabase.
-        </p>
-      </div>
-    `;
-  }
+  if (activeView === "today") renderToday(viewMount, renderHeader);
+  else if (activeView === "week") renderWeek(viewMount);
+  else if (activeView === "year") renderYear(viewMount, renderHeader);
+  else if (activeView === "goals") renderGoals(viewMount);
+  else if (activeView === "balance") renderBalance(viewMount);
 }
 
 document.querySelectorAll(".nav-btn").forEach(btn => {
