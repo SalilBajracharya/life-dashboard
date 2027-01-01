@@ -1,6 +1,7 @@
 import { sb, loadUserState, setSyncBadge } from "./supabase.js";
 import { getState } from "./state.js";
 import { todayKey, daysUntil } from "./utils.js";
+import { showToast, logError } from "./toast.js";
 
 const authScreen = document.getElementById("auth-screen");
 const appScreen = document.getElementById("app-screen");
@@ -44,8 +45,10 @@ authForm.addEventListener("submit", async (e) => {
         options: { data: { display_name: name } }
       });
       if (error) throw error;
-      if (data.session) await onSignedIn(data.user);
-      else {
+      if (data.session) {
+        await onSignedIn(data.user);
+      } else {
+        showToast("Account created! Check your email to confirm before signing in.", "success", 6000);
         authSuccess.textContent = "Account created! Check your email to confirm, then sign in.";
         authSuccess.classList.remove("hidden");
       }
@@ -55,6 +58,7 @@ authForm.addEventListener("submit", async (e) => {
       await onSignedIn(data.user);
     }
   } catch (err) {
+    logError("auth", err);
     authError.textContent = err.message || "Authentication failed.";
     authError.classList.remove("hidden");
   } finally {
@@ -71,6 +75,7 @@ document.getElementById("btn-google").addEventListener("click", async () => {
     }
   });
   if (error) {
+    logError("google-oauth", error);
     authError.textContent = error.message;
     authError.classList.remove("hidden");
   }

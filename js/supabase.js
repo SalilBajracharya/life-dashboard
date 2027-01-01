@@ -1,6 +1,11 @@
 import { createDefaultState, setState, registerPersistHandler } from "./state.js";
+import { logError, showToast } from "./toast.js";
+import { createDefaultState, setState, registerPersistHandler } from "./state.js";
 
 const { SUPABASE_URL, SUPABASE_KEY } = window.APP_CONFIG;
+if (!SUPABASE_URL || !SUPABASE_KEY || SUPABASE_KEY.includes("YOUR_")) {
+  showToast("Supabase keys are missing in config.js. Add your Project URL and Publishable/Anon Key.", "error", 8000);
+}
 export const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
@@ -59,7 +64,7 @@ export function persistState(nextState) {
       state: nextState
     });
     if (error) {
-      console.error(error);
+      logError("sync", error);
       setSyncBadge("Sync error", false);
     } else {
       setSyncBadge("Synced", false);
