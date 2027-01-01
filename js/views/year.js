@@ -52,7 +52,7 @@ export function renderYear(mount, onHeaderRefresh) {
       <div class="card-top wrap">
         <div>
           <div class="card-title">2027 Year Grid</div>
-          <div class="muted small">Pick a category brush and click any day to paint it.</div>
+          <div class="muted small">Pick a category brush and click any day to paint it. Hover any date to see events.</div>
         </div>
         <div class="brush-bar">
           ${Object.entries(CATEGORIES).map(([k, v]) => `
@@ -74,7 +74,8 @@ export function renderYear(mount, onHeaderRefresh) {
           </div>
           ${MONTHS.map((mName, mIdx) => `
             <div class="year-row">
-              <div class="month-label">${mName}</div>${Array.from({ length: 31 }, (_, dIdx) => {
+              <div class="month-label">${mName}</div>
+              ${Array.from({ length: 31 }, (_, dIdx) => {
                 if (dIdx >= DAYS_IN_MONTH[mIdx]) return `<div class="day-cell empty"></div>`;
                 const dKey = `2027-${pad(mIdx + 1)}-${pad(dIdx + 1)}`;
                 const catKey = s.yearDays[dKey];
@@ -88,7 +89,8 @@ export function renderYear(mount, onHeaderRefresh) {
                     type="button"
                     class="day-cell ${plan ? "has-plan" : ""}"
                     data-day="${dKey}"
-                    title="${escapeHtml(title)}"
+                    data-tooltip="${escapeHtml(title)}"
+                    aria-label="${escapeHtml(title)}"
                     style="${cat ? `background:${cat.color};border-color:${cat.color};` : ""}"
                   ></button>
                 `;
@@ -127,7 +129,6 @@ export function renderYear(mount, onHeaderRefresh) {
     </div>
   `;
 
-  // Brushes
   mount.querySelectorAll("[data-brush]").forEach(btn => {
     btn.onclick = () => {
       activeBrush = btn.dataset.brush;
@@ -135,7 +136,6 @@ export function renderYear(mount, onHeaderRefresh) {
     };
   });
 
-  // Paint day cells
   mount.querySelectorAll("[data-day]").forEach(cell => {
     cell.onclick = () => {
       const dk = cell.dataset.day;
@@ -146,7 +146,6 @@ export function renderYear(mount, onHeaderRefresh) {
     };
   });
 
-  // Modal controls
   const modal = mount.querySelector("#plans-modal");
   mount.querySelector("#btn-open-plans").onclick = () => modal.classList.remove("hidden");
   mount.querySelector("#btn-close-plans").onclick = () => modal.classList.add("hidden");

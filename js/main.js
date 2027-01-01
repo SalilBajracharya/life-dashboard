@@ -163,6 +163,17 @@ async function onSignedIn(user) {
 }
 
 (async function boot() {
+  const params = new URLSearchParams(window.location.search);
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const oauthError = params.get("error") || hashParams.get("error");
+
+  if (oauthError) {
+    const desc = params.get("error_description") || hashParams.get("error_description") || "Google sign-in was cancelled.";
+    showToast(decodeURIComponent(desc.replace(/\+/g, " ")), "info", 5000);
+    window.history.replaceState({}, document.title, window.location.pathname);
+    return;
+  }
+
   const { data: { session } } = await sb.auth.getSession();
   if (session?.user) await onSignedIn(session.user);
 })();

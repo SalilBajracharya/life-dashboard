@@ -36,7 +36,7 @@ export function createDefaultState(name = "Friend") {
     bigPlans: [],
     goals: [
       { id: crypto.randomUUID(), title: "Read 18 books", cat: "growth", target: 18, current: 0, unit: "books", due: "2027-12-31", activities: [] },
-      { id: crypto.randomUUID(), title: "Save emergency fund", cat: "money", target: 5000, current: 500, unit: "$", due: "2027-12-31", activities: [] }
+      { id: crypto.randomUUID(), title: "Save emergency fund", cat: "money", target: 50000, current: 5000, unit: "NPR", due: "2027-12-31", activities: [] }
     ],
     balance: { health: 7, family: 8, money: 6, fun: 6, growth: 7, calm: 5 },
     weekBudget: { sleepPerNight: 7.5, work: 40, life: 35 }

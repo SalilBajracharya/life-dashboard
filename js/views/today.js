@@ -46,7 +46,6 @@ export function renderToday(mount, onHeaderRefresh) {
   const circ = 2 * Math.PI * 38;
   const dashOffset = circ - (livedPct / 100) * circ;
 
-  // 7-day habit consistency
   const habitCount = Math.max(1, s.habits.length);
   const habitBars = last7.map(d => {
     const doneCount = s.habits.filter(h => (h.history || []).includes(d.key)).length;
@@ -55,7 +54,6 @@ export function renderToday(mount, onHeaderRefresh) {
   });
   const habitAvg = Math.round(habitBars.reduce((sum, b) => sum + b.pct, 0) / 7);
 
-  // 7-day sleep average
   const sleepBars = last7.map(d => {
     const val = Number(s.dailyLogs?.[d.key]?.sleep ?? 0);
     return { ...d, val };
@@ -122,13 +120,13 @@ export function renderToday(mount, onHeaderRefresh) {
         </form>
       </div>
 
-      <!-- Countdowns -->
+      <!-- Countdowns / Big Horizons -->
       <div class="glass card span-4">
         <div class="card-top">
           <span class="card-title">Big Horizons</span>
-          <span class="chip">2027</span>
+          <button id="btn-edit-horizons" class="btn-mini" type="button">Edit</button>
         </div>
-        <div class="countdown-list">
+        <div id="horizons-view" class="countdown-list">
           ${(s.countdowns || []).map(cd => `
             <div class="cd-item">
               <div class="cd-days">${daysUntil(cd.date)}<span>d</span></div>
@@ -139,6 +137,18 @@ export function renderToday(mount, onHeaderRefresh) {
             </div>
           `).join("")}
         </div>
+        <form id="horizons-form" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          ${(s.countdowns || []).map((cd, i) => `
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <input type="text" data-cd-label="${i}" value="${escapeHtml(cd.label)}" placeholder="Horizon name" required />
+              <input type="date" data-cd-date="${i}" value="${escapeHtml(cd.date)}" required />
+            </div>
+          `).join("")}
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <button class="btn-primary small" type="submit">Save</button>
+            <button id="btn-cancel-horizons" class="btn-ghost" type="button">Cancel</button>
+          </div>
+        </form>
       </div>
 
       <!-- Today's Plan -->
@@ -324,6 +334,29 @@ export function renderToday(mount, onHeaderRefresh) {
   };
   mount.querySelector("#day-next").onclick = () => {
     selectedDate.setDate(selectedDate.getDate() + 1);
+    renderToday(mount, onHeaderRefresh);
+  };
+
+  // Edit Big Horizons
+  const hView = mount.querySelector("#horizons-view");
+  const hForm = mount.querySelector("#horizons-form");
+  mount.querySelector("#btn-edit-horizons").onclick = () => {
+    hView.classList.toggle("hidden");
+    hForm.classList.toggle("hidden");
+  };
+  mount.querySelector("#btn-cancel-horizons").onclick = () => {
+    hForm.classList.add("hidden");
+    hView.classList.remove("hidden");
+  };
+  hForm.onsubmit = e => {
+    e.preventDefault();
+    s.countdowns = s.countdowns.map((cd, i) => ({
+      label: hForm.querySelector(`[data-cd-label="${i}"]`).value.trim() || cd.label,
+      date: hForm.querySelector(`[data-cd-date="${i}"]`).value || cd.date
+    }));
+    commitState();
+    onHeaderRefresh();
+    showToast("Big Horizons updated", "success");
     renderToday(mount, onHeaderRefresh);
   };
 
