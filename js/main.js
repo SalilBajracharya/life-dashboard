@@ -1,0 +1,126 @@
+import { sb, loadUserState, setSyncBadge } from "./supabase.js";
+import { getState } from "./state.js";
+import { todayKey, daysUntil } from "./utils.js";
+
+const authScreen = document.getElementById("auth-screen");
+const appScreen = document.getElementById("app-screen");
+const authForm = document.getElementById("auth-form");
+const authError = document.getElementById("auth-error");
+const authSuccess = document.getElementById("auth-success");
+const nameGroup = document.getElementById("name-group");
+const authSubmit = document.getElementById("auth-submit");
+const viewMount = document.getElementById("app-view");
+
+let authMode = "signin";
+let activeView = "today";
+
+document.getElementById("tab-signin").onclick = () => switchAuthTab("signin");
+document.getElementById("tab-signup").onclick = () => switchAuthTab("signup");
+
+function switchAuthTab(mode) {
+  authMode = mode;
+  document.getElementById("tab-signin").classList.toggle("active", mode === "signin");
+  document.getElementById("tab-signup").classList.toggle("active", mode === "signup");
+  nameGroup.classList.toggle("hidden", mode === "signin");
+  authSubmit.textContent = mode === "signin" ? "Sign In" : "Create Account";
+  authError.classList.add("hidden");
+  authSuccess.classList.add("hidden");
+}
+
+authForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  authError.classList.add("hidden");
+  authSuccess.classList.add("hidden");
+  const email = document.getElementById("auth-email").value.trim();
+  const password = document.getElementById("auth-password").value;
+  const name = document.getElementById("auth-name").value.trim() || email.split("@")[0];
+
+  authSubmit.disabled = true;
+  try {
+    if (authMode === "signup") {
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { display_name: name } }
+      });
+      if (error) throw error;
+      if (data.session) await onSignedIn(data.user);
+      else {
+        authSuccess.textContent = "Account created! Check your email to confirm, then sign in.";
+        authSuccess.classList.remove("hidden");
+      }
+    } else {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      await onSignedIn(data.user);
+    }
+  } catch (err) {
+    authError.textContent = err.message || "Authentication failed.";
+    authError.classList.remove("hidden");
+  } finally {
+    authSubmit.disabled = false;
+  }
+});
+
+document.getElementById("btn-logout").onclick = async () => {
+  await sb.auth.signOut();
+  appScreen.classList.add("hidden");
+  authScreen.classList.remove("hidden");
+};
+
+document.getElementById("btn-export").onclick = () => {
+  const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `pulse-2027-backup-${todayKey()}.json`;
+  a.click();
+};
+
+function renderHeader() {
+  const s = getState();
+  const hr = new Date().getHours();
+  const part = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
+  const name = s.displayName || "Friend";
+  document.getElementById("greeting-text").textContent = `${part}, ${name}`;
+  document.getElementById("brand-title").innerHTML = `${name}'s <strong>2027</strong>`;
+
+  const remaining = s.plan.filter(p => !p.done).length + s.top3.filter(t => !t.done).length;
+  const cd = daysUntil(s.countdowns[1]?.date);
+  document.getElementById("hero-subtitle").textContent =
+    `${remaining} item${remaining === 1 ? "" : "s"} left today · ${s.countdowns[1]?.label || "Next adventure"} in ${cd} days.`;
+}
+
+function renderActiveView() {
+  renderHeader();
+  viewMount.innerHTML = `
+    <div class="glass card placeholder-card">
+      <h2>${activeView.toUpperCase()} view ready to plug in</h2>
+      <p class="muted small" style="margin-top:8px;">
+        Core shell, Supabase Auth, and live sync are connected. Ready for Batch 2 (Today &amp; Week views).
+      </p>
+    </div>
+  `;
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeView = btn.dataset.view;
+    renderActiveView();
+  });
+});
+
+async function onSignedIn(user) {
+  authScreen.classList.add("hidden");
+  appScreen.classList.remove("hidden");
+  setSyncBadge("Loading...", true);
+  await loadUserState(user);
+  setSyncBadge("Synced", false);
+  renderActiveView();
+}
+
+(async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session?.user) await onSignedIn(session.user);
+})();
