@@ -2,6 +2,8 @@ import { sb, loadUserState, setSyncBadge } from "./supabase.js";
 import { getState } from "./state.js";
 import { todayKey, daysUntil } from "./utils.js";
 import { showToast, logError } from "./toast.js";
+import { renderToday } from "./views/today.js";
+import { renderWeek } from "./views/week.js";
 
 const authScreen = document.getElementById("auth-screen");
 const appScreen = document.getElementById("app-screen");
@@ -46,7 +48,6 @@ authForm.addEventListener("submit", async (e) => {
       });
       if (error) throw error;
 
-      // Detect an already-registered email (e.g. signed up with Google earlier)
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
         const msg = "An account with this email already exists. Try signing in with Google or your password.";
         showToast(msg, "info", 6000);
@@ -118,14 +119,20 @@ function renderHeader() {
 
 function renderActiveView() {
   renderHeader();
-  viewMount.innerHTML = `
-    <div class="glass card placeholder-card">
-      <h2>${activeView.toUpperCase()} view ready to plug in</h2>
-      <p class="muted small" style="margin-top:8px;">
-        Core shell, Google + Email Auth, and live sync are connected. Ready for Batch 2 (Today &amp; Week views).
-      </p>
-    </div>
-  `;
+  if (activeView === "today") {
+    renderToday(viewMount, renderHeader);
+  } else if (activeView === "week") {
+    renderWeek(viewMount);
+  } else {
+    viewMount.innerHTML = `
+      <div class="glass card placeholder-card">
+        <h2>${activeView.toUpperCase()} view coming in Batch 3</h2>
+        <p class="muted small" style="margin-top:8px;">
+          Today and Week are live and synced with Supabase.
+        </p>
+      </div>
+    `;
+  }
 }
 
 document.querySelectorAll(".nav-btn").forEach(btn => {
