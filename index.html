@@ -34,7 +34,7 @@
       <form id="auth-form" autocomplete="on">
         <div id="name-group" class="field hidden">
           <label for="auth-name">First Name</label>
-          <input id="auth-name" type="text" placeholder="e.g. Alex" />
+          <input id="auth-name" type="text" placeholder="e.g. Salil" />
         </div>
         <div class="field">
           <label for="auth-email">Email</label>
@@ -48,6 +48,11 @@
         <p id="auth-error" class="auth-msg error hidden"></p>
         <p id="auth-success" class="auth-msg success hidden"></p>
       </form>
+
+      <div class="auth-divider"><span>or</span></div>
+      <button id="btn-google" class="btn-oauth" type="button">
+        Continue with Google
+      </button>
     </div>
   </div>
 
@@ -81,7 +86,6 @@
       <p id="hero-subtitle" class="muted">Loading your day...</p>
     </section>
 
-    <!-- Dynamic view mount point -->
     <main id="app-view"></main>
   </div>
 

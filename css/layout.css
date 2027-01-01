@@ -19,6 +19,21 @@
 .auth-msg.error { color: #fb7185; }
 .auth-msg.success { color: #34d399; }
 
+.auth-divider {
+  display: flex; align-items: center; gap: 10px;
+  margin: 16px 0; color: var(--muted); font-size: 0.78rem;
+}
+.auth-divider::before, .auth-divider::after {
+  content: ""; flex: 1; height: 1px; background: var(--border);
+}
+.btn-oauth {
+  width: 100%; padding: 10px 16px; border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+  font-weight: 600; font-size: 0.9rem; color: var(--text);
+  transition: background 0.15s ease;
+}
+.btn-oauth:hover { background: rgba(255, 255, 255, 0.12); }
+
 .app-shell { max-width: 1280px; margin: 0 auto; padding: 20px 20px 48px; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
 .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; }

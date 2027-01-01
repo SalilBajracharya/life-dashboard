@@ -17,7 +17,10 @@ export function setSyncBadge(text, saving = false) {
 
 export async function loadUserState(user) {
   currentUser = user;
-  const fallbackName = user.user_metadata?.display_name || user.email.split("@")[0];
+  const fallbackName =
+    user.user_metadata?.display_name ||
+    user.user_metadata?.full_name ||
+    user.email.split("@")[0];
   const cached = localStorage.getItem(cacheKey(user.id));
   let loaded = cached ? JSON.parse(cached) : createDefaultState(fallbackName);
 

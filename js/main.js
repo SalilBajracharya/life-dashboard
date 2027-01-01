@@ -62,6 +62,20 @@ authForm.addEventListener("submit", async (e) => {
   }
 });
 
+document.getElementById("btn-google").addEventListener("click", async () => {
+  authError.classList.add("hidden");
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: "https://salilbajracharya.github.io/life-dashboard/"
+    }
+  });
+  if (error) {
+    authError.textContent = error.message;
+    authError.classList.remove("hidden");
+  }
+});
+
 document.getElementById("btn-logout").onclick = async () => {
   await sb.auth.signOut();
   appScreen.classList.add("hidden");
@@ -96,7 +110,7 @@ function renderActiveView() {
     <div class="glass card placeholder-card">
       <h2>${activeView.toUpperCase()} view ready to plug in</h2>
       <p class="muted small" style="margin-top:8px;">
-        Core shell, Supabase Auth, and live sync are connected. Ready for Batch 2 (Today &amp; Week views).
+        Core shell, Google + Email Auth, and live sync are connected. Ready for Batch 2 (Today &amp; Week views).
       </p>
     </div>
   `;
