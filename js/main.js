@@ -13,6 +13,11 @@ const appScreen = document.getElementById("app-screen");
 const authForm = document.getElementById("auth-form");
 const authError = document.getElementById("auth-error");
 const authSuccess = document.getElementById("auth-success");
+const authHeading = document.getElementById("auth-heading");
+const authSubtitle = document.getElementById("auth-subtitle");
+const authDividerText = document.getElementById("auth-divider-text");
+const authPassword = document.getElementById("auth-password");
+const btnGoogle = document.getElementById("btn-google");
 const nameGroup = document.getElementById("name-group");
 const authSubmit = document.getElementById("auth-submit");
 const viewMount = document.getElementById("app-view");
@@ -25,10 +30,20 @@ document.getElementById("tab-signup").onclick = () => switchAuthTab("signup");
 
 function switchAuthTab(mode) {
   authMode = mode;
-  document.getElementById("tab-signin").classList.toggle("active", mode === "signin");
-  document.getElementById("tab-signup").classList.toggle("active", mode === "signup");
-  nameGroup.classList.toggle("hidden", mode === "signin");
-  authSubmit.textContent = mode === "signin" ? "Sign In" : "Create Account";
+  const isSignup = mode === "signup";
+  document.getElementById("tab-signin").classList.toggle("active", !isSignup);
+  document.getElementById("tab-signup").classList.toggle("active", isSignup);
+  nameGroup.classList.toggle("hidden", !isSignup);
+
+  authHeading.textContent = isSignup ? "Create your account." : "Welcome back.";
+  authSubtitle.textContent = isSignup
+    ? "Start tracking your habits, goals, year grid, and weekly balance."
+    : "Sign in to access your habits, goals, year grid, and weekly balance.";
+  authSubmit.textContent = isSignup ? "Create Account" : "Sign In";
+  authDividerText.textContent = isSignup ? "or register with" : "or sign in with";
+  btnGoogle.textContent = isSignup ? "Sign up with Google" : "Sign in with Google";
+  authPassword.setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
+
   authError.classList.add("hidden");
   authSuccess.classList.add("hidden");
 }
@@ -38,7 +53,7 @@ authForm.addEventListener("submit", async (e) => {
   authError.classList.add("hidden");
   authSuccess.classList.add("hidden");
   const email = document.getElementById("auth-email").value.trim();
-  const password = document.getElementById("auth-password").value;
+  const password = authPassword.value;
   const name = document.getElementById("auth-name").value.trim() || email.split("@")[0];
 
   authSubmit.disabled = true;
@@ -77,7 +92,7 @@ authForm.addEventListener("submit", async (e) => {
   }
 });
 
-document.getElementById("btn-google").addEventListener("click", async () => {
+btnGoogle.addEventListener("click", async () => {
   authError.classList.add("hidden");
   const { error } = await sb.auth.signInWithOAuth({
     provider: "google",
@@ -102,7 +117,7 @@ document.getElementById("btn-export").onclick = () => {
   const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `pulse-2027-backup-${todayKey()}.json`;
+  a.download = `life-dashboard-backup-${todayKey()}.json`;
   a.click();
 };
 
@@ -112,7 +127,7 @@ function renderHeader() {
   const part = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
   const name = s.displayName || "Friend";
   document.getElementById("greeting-text").textContent = `${part}, ${name}`;
-  document.getElementById("brand-title").innerHTML = `${name}'s <strong>2027</strong>`;
+  document.getElementById("brand-title").innerHTML = `Life - <strong>Dashboard</strong>`;
 
   const remaining = s.plan.filter(p => !p.done).length + s.top3.filter(t => !t.done).length;
   const cd = daysUntil(s.countdowns[1]?.date);

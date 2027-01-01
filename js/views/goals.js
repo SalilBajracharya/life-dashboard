@@ -131,7 +131,6 @@ export function renderGoals(mount) {
     </div>
   `;
 
-  // Add goal
   mount.querySelector("#form-add-goal").onsubmit = e => {
     e.preventDefault();
     const title = mount.querySelector("#g-title").value.trim();
@@ -145,7 +144,6 @@ export function renderGoals(mount) {
     renderGoals(mount);
   };
 
-  // Delete goal
   mount.querySelectorAll("[data-del-goal]").forEach(btn => {
     btn.onclick = () => {
       s.goals = s.goals.filter(x => x.id !== btn.dataset.delGoal);
@@ -154,7 +152,6 @@ export function renderGoals(mount) {
     };
   });
 
-  // Update due date
   mount.querySelectorAll("[data-due-goal]").forEach(inp => {
     inp.onchange = () => {
       const g = s.goals.find(x => x.id === inp.dataset.dueGoal);
@@ -162,7 +159,6 @@ export function renderGoals(mount) {
     };
   });
 
-  // Update progress
   mount.querySelectorAll("[data-upd-goal]").forEach(form => {
     form.onsubmit = e => {
       e.preventDefault();
@@ -177,7 +173,6 @@ export function renderGoals(mount) {
     };
   });
 
-  // Add activity
   mount.querySelectorAll("[data-add-act]").forEach(form => {
     form.onsubmit = e => {
       e.preventDefault();
@@ -192,7 +187,6 @@ export function renderGoals(mount) {
     };
   });
 
-  // Push activity to Today's Plan
   mount.querySelectorAll("[data-push-act]").forEach(btn => {
     btn.onclick = () => {
       const g = s.goals.find(x => x.id === btn.dataset.pushGoal);
@@ -204,7 +198,6 @@ export function renderGoals(mount) {
     };
   });
 
-  // Delete activity
   mount.querySelectorAll("[data-del-act]").forEach(btn => {
     btn.onclick = () => {
       const g = s.goals.find(x => x.id === btn.dataset.delActGoal);

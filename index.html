@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pulse 2027 — Personal Dashboard</title>
+  <title>Life - Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2310b981'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -21,10 +22,10 @@
     <div class="glass auth-card">
       <div class="brand-mark">
         <span class="brand-dot"></span>
-        <span>Pulse <strong>2027</strong></span>
+        <span>Life - <strong>Dashboard</strong></span>
       </div>
-      <h1>Your year, intentionally designed.</h1>
-      <p class="muted">Sign in to sync your habits, goals, year grid, and weekly balance across every device.</p>
+      <h1 id="auth-heading">Welcome back.</h1>
+      <p id="auth-subtitle" class="muted">Sign in to access your habits, goals, year grid, and weekly balance.</p>
 
       <div class="auth-tabs">
         <button id="tab-signin" class="auth-tab active" type="button">Sign In</button>
@@ -34,24 +35,24 @@
       <form id="auth-form" autocomplete="on">
         <div id="name-group" class="field hidden">
           <label for="auth-name">First Name</label>
-          <input id="auth-name" type="text" placeholder="e.g. Salil" />
+          <input id="auth-name" type="text" placeholder="e.g. Salil" autocomplete="given-name" />
         </div>
         <div class="field">
           <label for="auth-email">Email</label>
-          <input id="auth-email" type="email" placeholder="you@example.com" required />
+          <input id="auth-email" type="email" placeholder="you@example.com" autocomplete="email" required />
         </div>
         <div class="field">
           <label for="auth-password">Password</label>
-          <input id="auth-password" type="password" placeholder="At least 6 characters" minlength="6" required />
+          <input id="auth-password" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="current-password" required />
         </div>
         <button id="auth-submit" class="btn-primary full" type="submit">Sign In</button>
         <p id="auth-error" class="auth-msg error hidden"></p>
         <p id="auth-success" class="auth-msg success hidden"></p>
       </form>
 
-      <div class="auth-divider"><span>or</span></div>
+      <div class="auth-divider"><span id="auth-divider-text">or sign in with</span></div>
       <button id="btn-google" class="btn-oauth" type="button">
-        Continue with Google
+        Sign in with Google
       </button>
     </div>
   </div>
@@ -62,7 +63,7 @@
       <div class="topbar-left">
         <div class="brand-mark">
           <span class="brand-dot"></span>
-          <span id="brand-title">My <strong>2027</strong></span>
+          <span id="brand-title">Life - <strong>Dashboard</strong></span>
         </div>
         <span id="sync-badge" class="sync-pill">Synced</span>
       </div>

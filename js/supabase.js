@@ -10,7 +10,7 @@ export const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentUser = null;
 let saveTimer = null;
 
-function cacheKey(uid) { return `pulse2027_${uid}`; }
+function cacheKey(uid) { return `life_dashboard_${uid}`; }
 
 export function setSyncBadge(text, saving = false) {
   const el = document.getElementById("sync-badge");

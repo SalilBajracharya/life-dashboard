@@ -39,7 +39,7 @@ export function logError(context, err) {
     code: err?.status || err?.code || null
   };
   errorLog.unshift(entry);
-  console.error(`[Pulse2027:${context}]`, entry, err);
+  console.error(`[LifeDashboard:${context}]`, entry, err);
   showToast(entry.message, "error");
 }
 
